@@ -47,13 +47,8 @@ on early-fs
     start teei_daemon
 
 on fs
-    wait /dev/block/by-name/persist
+    wait /dev/block/by-name/persist 5
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist nosuid nodev noatime
-    mkdir /data/vendor 0771 root root
-    mkdir /data/vendor/thh 0771 system system
-    mkdir /data/vendor/thh/ta 0771 system system
-    mkdir /data/vendor/thh/tee 0771 system system
-    mkdir /data/vendor/thh/tee/tas 0771 system system
     start vendor.keymaster-4-1-beanpod
     start vendor.gatekeeper
 
