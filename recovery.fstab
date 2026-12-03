@@ -1,0 +1,35 @@
+# mount point        fstype   device                                  device2   flags
+/system              ext4     system                                  flags=display="System";logical;slotselect
+/system_ext          ext4     system_ext                              flags=display="System_ext";logical;slotselect
+/product             ext4     product                                 flags=display="Product";logical;slotselect
+/vendor              ext4     vendor                                  flags=display="Vendor";logical;slotselect
+/mi_ext              ext4     mi_ext                                  flags=display="Mi_ext";logical;slotselect;backup=0
+/vendor_dlkm         ext4     vendor_dlkm                             flags=display="Vendor_dlkm";logical;slotselect;backup=0
+/odm_dlkm            ext4     odm_dlkm                                flags=display="Odm_dlkm";logical;slotselect;backup=0
+/system_dlkm         ext4     system_dlkm                             flags=display="System_dlkm";logical;slotselect;backup=0
+/metadata            ext4     /dev/block/by-name/metadata             flags=display="Metadata";backup=1
+/data                f2fs     /dev/block/by-name/userdata             flags=fileencryption=aes-256-xts:aes-256-cts:v2;metadata_encryption=aes-256-xts:wrappedkey_v0;keydirectory=/metadata/vold/metadata_encryption;wait;check;quota;latemount;reservedsize=128m
+/cache               ext4     /dev/block/by-name/rescue               flags=display="Cache";backup=0
+/boot                emmc     /dev/block/by-name/boot                 flags=display="Boot";backup=1;flashimg=1;slotselect
+/vendor_boot         emmc     /dev/block/by-name/vendor_boot          flags=display="Vendor_boot";backup=1;flashimg=1;slotselect
+/init_boot           emmc     /dev/block/by-name/init_boot            flags=display="Init_boot";backup=1;flashimg=1;slotselect
+/dtbo                emmc     /dev/block/by-name/dtbo                 flags=display="Dtbo";backup=1;flashimg=1;slotselect
+/vbmeta              emmc     /dev/block/by-name/vbmeta               flags=display="Vbmeta";backup=1;flashimg=1;slotselect
+/vbmeta_system       emmc     /dev/block/by-name/vbmeta_system        flags=display="Vbmeta_system";backup=1;flashimg=1;slotselect
+/vbmeta_vendor       emmc     /dev/block/by-name/vbmeta_vendor        flags=display="Vbmeta_vendor";backup=1;flashimg=1;slotselect
+/persist             ext4     /dev/block/by-name/persist              flags=display="Persist";backup=1
+/nvdata              ext4     /dev/block/by-name/nvdata               flags=display="Nvdata";backup=1
+/nvcfg               ext4     /dev/block/by-name/nvcfg                flags=display="Nvcfg";backup=1
+/nvram               emmc     /dev/block/by-name/nvram                flags=display="Nvram";backup=1;flashimg=1
+/proinfo             emmc     /dev/block/by-name/proinfo              flags=display="Proinfo";backup=1;flashimg=1
+/protect1            ext4     /dev/block/by-name/protect1             flags=display="Protect_f";backup=1
+/protect2            ext4     /dev/block/by-name/protect2             flags=display="Protect_s";backup=1
+/misc                emmc     /dev/block/by-name/misc                 flags=display="Misc"
+/logo                emmc     /dev/block/by-name/logo                 flags=display="Logo";slotselect;flashimg=1
+/lk                  emmc     /dev/block/by-name/lk                   flags=display="Lk";slotselect;flashimg=1
+/tee                 emmc     /dev/block/by-name/tee                  flags=display="Tee";slotselect;flashimg=1
+/seccfg              emmc     /dev/block/by-name/seccfg               flags=display="Seccfg";backup=1;flashimg=1
+
+# removable
+/external_sd         auto     /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
+/usb_otg             auto     /dev/block/sda1       /dev/block/sda      flags=display="USB-OTG";storage;wipeingui;removable
