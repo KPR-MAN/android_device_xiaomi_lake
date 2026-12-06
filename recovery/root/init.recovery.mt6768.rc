@@ -7,24 +7,35 @@ on post-fs
     symlink /dev/block/sda /dev/block/mmcblk0boot0
     symlink /dev/block/sdb /dev/block/mmcblk0boot1
 
-# Haptics: LED-class vibrator (regulator-vibrator). TWRP drives it via leds/vibrator/{duration,activate},
-# which only exist with the transient trigger, and the transient timer does not switch the motor off.
-service vibwatch /system/bin/vibwatch.sh
+# Haptics: LED-class vibrator (regulator-vibrator, insmod'ed in init.recovery.touch.rc).
+# TWRP writes leds/vibrator/{duration,activate}; those only exist with the transient trigger, whose kernel
+# timer never switches this motor off. vibhelper (tools/vibhelper) sets the trigger, waits on inotify and
+# runs the motor for exactly the requested duration.
+service vibhelper /system/bin/vibhelper
     user root
     group root
-    disabled
     seclabel u:r:recovery:s0
 
-# NOT auto-started: the shell watcher ignores TWRP's requested duration (fixed ~60ms + fork overhead) and lags the UI.
-# Start manually with: start vibwatch   (TODO: rewrite as a small native helper that honours leds/vibrator/duration)
+on boot
+    start vibhelper
 
-# --- MTP over FunctionFS (EXPERIMENTAL, untested on device) ---
-# TWRP's MTP server needs /dev/usb-ffs/mtp/ep0; the AOSP recovery init only provides adb+fastboot.
-on fs
+# --- MTP over FunctionFS ---
+# TWRP's MTP server needs /dev/usb-ffs/mtp/ep0; AOSP recovery init only provides adb+fastboot.
+on fs && property:sys.usb.configfs=1
     mkdir /config/usb_gadget/g1/functions/ffs.mtp
     mkdir /dev/usb-ffs/mtp 0770 root root
     mount functionfs mtp /dev/usb-ffs/mtp rmode=0770,fmode=0660,uid=1024,gid=1024
 
+# TWRP sets sys.usb.config none -> mtp,adb. "none" stops adbd and clears sys.usb.ffs.ready, and AOSP init has no
+# rule that restarts adbd for mtp,adb, so the bind rule below never fired. Start adbd so it re-writes its descriptors.
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    setprop sys.usb.ffs.mtp.ready 0
+    rm /config/usb_gadget/g1/configs/b.1/f2
+
+on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+    start adbd
+
+# Bind once adbd (ffs.ready) and TWRP's MTP server (ffs.mtp.ready) have both written their descriptors.
 on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=1 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/UDC "none"
     rm /config/usb_gadget/g1/configs/b.1/f1
@@ -35,6 +46,3 @@ on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:s
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
-
-on property:sys.usb.config=none && property:sys.usb.configfs=1
-    rm /config/usb_gadget/g1/configs/b.1/f2

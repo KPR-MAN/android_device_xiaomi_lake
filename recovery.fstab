@@ -2,7 +2,7 @@
 /system              ext4     system                                 system                                 flags=display="System";logical;slotselect;fsflags=ro
 /system_ext          ext4     system_ext                             system_ext                             flags=display="System_ext";logical;slotselect;fsflags=ro
 /product             ext4     product                                product                                flags=display="Product";logical;slotselect;fsflags=ro
-/vendor              ext4     vendor                                 vendor                                 flags=display="Vendor";logical;slotselect
+/vendor              ext4     vendor                                 vendor                                 flags=display="Vendor";logical;slotselect;fsflags=ro
 /mi_ext              ext4     mi_ext                                 mi_ext                                 flags=display="Mi_ext";logical;slotselect;backup=0;fsflags=ro
 /vendor_dlkm         ext4     vendor_dlkm                            vendor_dlkm                            flags=display="Vendor_dlkm";logical;slotselect;backup=0;fsflags=ro
 /odm_dlkm            ext4     odm_dlkm                               odm_dlkm                               flags=display="Odm_dlkm";logical;slotselect;backup=0;fsflags=ro
