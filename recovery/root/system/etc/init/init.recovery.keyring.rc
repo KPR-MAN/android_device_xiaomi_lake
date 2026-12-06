@@ -1,3 +1,11 @@
-# Create the "fscrypt" keyring in init's session keyring before TWRP tries to unlock FBE keys
+# Create the "fscrypt" keyring in init's session keyring before TWRP tries to unlock FBE keys.
+# Run at several triggers (idempotent: add_key on same description updates the same keyring);
+# early-init alone did not fire in recovery, early-fs is known to run (teei_daemon starts there).
 on early-init
+    exec - root root -- /system/bin/mkkr
+
+on early-fs
+    exec - root root -- /system/bin/mkkr
+
+on fs
     exec - root root -- /system/bin/mkkr
