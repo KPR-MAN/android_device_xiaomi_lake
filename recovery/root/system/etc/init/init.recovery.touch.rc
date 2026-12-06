@@ -1,0 +1,6 @@
+# Touchscreen (FocalTech FT8057M, input "fts_ts") lives in vendor_dlkm, which recovery never loads.
+# Ship the 3 modules in the recovery ramdisk and insmod them before TWRP starts (TWRP opens input devices only at startup).
+on early-fs
+    insmod /lib/modules/xiaomi_touch.ko
+    insmod /lib/modules/lct_tp.ko
+    insmod /lib/modules/ft8057m_spi.ko
