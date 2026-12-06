@@ -4,3 +4,5 @@ on early-fs
     insmod /lib/modules/xiaomi_touch.ko
     insmod /lib/modules/lct_tp.ko
     insmod /lib/modules/ft8057m_spi.ko
+    # vibrator (creates /sys/class/leds/vibrator); stock loads it in vendor_boot first stage but modules.load.recovery omits it
+    insmod /lib/modules/regulator-vibrator.ko
