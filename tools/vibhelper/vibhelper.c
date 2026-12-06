@@ -41,28 +41,34 @@ static void pulse(void) {
     if (d > 10000) d = 10000;
     wr(D "brightness", "255");
     ms(d);
-    wr(D "activate", "0");
     wr(D "brightness", "0");
 }
 
-int main(void) {
+static int in = -1, w = -1;
+
+// brightness=0 makes the LED core drop the trigger (and its activate/duration files), so re-arm after every pulse.
+static void arm(void) {
     for (int i = 0; i < 100 && access(D "trigger", W_OK); i++) ms(100);
-    wr(D "brightness", "0");
     wr(D "trigger", "transient");
     for (int i = 0; i < 50 && (access(D "activate", W_OK) || access(D "duration", W_OK)); i++) ms(100);
-    int in = inotify_init1(IN_CLOEXEC);
-    int w = in >= 0 ? inotify_add_watch(in, D "activate", IN_MODIFY | IN_CLOSE_WRITE) : -1;
+    if (in < 0) in = inotify_init1(IN_CLOEXEC);
+    w = in >= 0 ? inotify_add_watch(in, D "activate", IN_MODIFY | IN_CLOSE_WRITE) : -1;
+}
+
+int main(void) {
     char ev[4096], b[8];
+    arm();
     for (;;) {
         if (w >= 0) {
             struct pollfd p = { in, POLLIN, 0 };
             if (poll(&p, 1, -1) > 0) read(in, ev, sizeof ev);
         } else {
-            ms(20);  // fallback if inotify is unavailable on sysfs
+            ms(20);
         }
         if (rd(D "activate", b, sizeof b) > 0 && b[0] == '1') {
             pulse();
-            if (w >= 0) { struct pollfd p = { in, POLLIN, 0 }; if (poll(&p, 1, 0) > 0) read(in, ev, sizeof ev); }
+            arm();
+            if (w >= 0) { struct pollfd p = { in, POLLIN, 0 }; while (poll(&p, 1, 0) > 0) read(in, ev, sizeof ev); }
         }
     }
 }
