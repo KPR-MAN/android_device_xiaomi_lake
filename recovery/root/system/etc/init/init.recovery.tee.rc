@@ -50,6 +50,8 @@ on early-fs
 on fs
     wait /dev/block/by-name/persist 5
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist nosuid nodev noatime
+    # same block device cannot be mounted twice (EBUSY), so expose it to TWRP's /persist via bind
+    mount none /mnt/vendor/persist /persist bind
     start vendor.keymaster-4-1-beanpod
     start vendor.gatekeeper
 
