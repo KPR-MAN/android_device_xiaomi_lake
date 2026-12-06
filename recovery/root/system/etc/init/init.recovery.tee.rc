@@ -72,3 +72,6 @@ service vendor.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service.bea
 on property:twrp.all.users.decrypted=true
     stop vendor.gatekeeper
     stop vendor.keymaster-4-1-beanpod
+
+on boot
+    start health-hal-2-1
