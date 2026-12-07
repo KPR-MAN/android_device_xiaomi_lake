@@ -34,5 +34,8 @@
 /external_sd         auto     /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
 /usb_otg             auto     /dev/block/sda1       /dev/block/sda      flags=display="USB-OTG";storage;wipeingui;removable
 
-# fs_mgr-format line so the boot HAL (libfs_mgr) can find /misc; TWRP ignores it
+# fs_mgr-format lines (libfs_mgr parses these, TWRP ignores /misc and merges /data as an additional entry):
+#  /misc: used by the boot HAL
+#  /data: used by vold for metadata decrypt, since TW_SKIP_ADDITIONAL_FSTAB makes it read this file instead of the vendor fstab (no "check" flag, so no fsck.f2fs)
 /dev/block/by-name/misc /misc emmc defaults defaults
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,inlinecrypt wait,formattable,quota,latemount,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption,reservedsize=128m

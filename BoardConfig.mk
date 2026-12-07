@@ -135,3 +135,5 @@ TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_USE_FSCRYPT_POLICY := 2
 BOARD_USES_QCOM_FBE_DECRYPTION := false
 TW_PREPARE_DATA_MEDIA_EARLY := true
+# Use /etc/recovery.fstab for decrypt instead of the vendor fstab copy (its "check" flag ran fsck.f2fs on /data every boot)
+TW_SKIP_ADDITIONAL_FSTAB := true

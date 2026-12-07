@@ -47,45 +47,4 @@ if i < 0 or j < 0 or j - i > 2500: sys.exit("anchor mismatch: Run_Backup")
 s = s[:j] + "\tTWPartition::Full_Data_Walk = true;\n\tUpdate_System_Details();\n\tTWPartition::Full_Data_Walk = false;" + s[j+len("\tUpdate_System_Details();"):]
 p.write_text(s)
 
-# --- skip the per-boot fsck.f2fs of /data (~65 s on this 109 GB fs) ---
-# TWRP copies the vendor fstab to /etc/additional.fstab; fs_mgr then runs fsck.f2fs because the /data line has the
-# "check" flag. Drop only that token from the /data f2fs line (f2fs still replays its checkpoint at mount).
-BLOCK = """
-\t\t\t{
-\t\t\t\t// lake: drop fs_mgr "check" for /data (a full fsck.f2fs ran on every boot, ~65 s)
-\t\t\t\tstd::ifstream lk_in(additional_fstab);
-\t\t\t\tstd::stringstream lk_ss;
-\t\t\t\tlk_ss << lk_in.rdbuf();
-\t\t\t\tlk_in.close();
-\t\t\t\tstd::istringstream lk_is(lk_ss.str());
-\t\t\t\tstd::string lk_out, lk_line;
-\t\t\t\tbool lk_changed = false;
-\t\t\t\twhile (std::getline(lk_is, lk_line)) {
-\t\t\t\t\tstd::istringstream lk_ls(lk_line);
-\t\t\t\t\tstd::vector<std::string> lk_f;
-\t\t\t\t\tstd::string lk_w;
-\t\t\t\t\twhile (lk_ls >> lk_w) lk_f.push_back(lk_w);
-\t\t\t\t\tif (lk_f.size() >= 5 && lk_f[1] == "/data" && lk_f[2] == "f2fs") {
-\t\t\t\t\t\tstd::istringstream lk_ts(lk_f[4]);
-\t\t\t\t\t\tstd::string lk_tok, lk_nf;
-\t\t\t\t\t\twhile (std::getline(lk_ts, lk_tok, ',')) {
-\t\t\t\t\t\t\tif (lk_tok == "check") { lk_changed = true; continue; }
-\t\t\t\t\t\t\tif (!lk_nf.empty()) lk_nf += ",";
-\t\t\t\t\t\t\tlk_nf += lk_tok;
-\t\t\t\t\t\t}
-\t\t\t\t\t\tlk_line = lk_f[0] + " " + lk_f[1] + " " + lk_f[2] + " " + lk_f[3] + " " + lk_nf;
-\t\t\t\t\t}
-\t\t\t\t\tlk_out += lk_line + "\\n";
-\t\t\t\t}
-\t\t\t\tif (lk_changed) {
-\t\t\t\t\tstd::ofstream lk_o(additional_fstab, std::ios::trunc);
-\t\t\t\t\tlk_o << lk_out;
-\t\t\t\t}
-\t\t\t}"""
-ANCHOR = "\t\t\tTWFunc::copy_file(Fstab_Filename, additional_fstab, 0600, false);"
-sub("partitionmanager.cpp", ANCHOR, ANCHOR + BLOCK)
-p = root / "partitionmanager.cpp"; s = p.read_text()
-if "#include <fstream>" not in s:
-    i = s.find("#include")
-    p.write_text(s[:i] + "#include <fstream>\n#include <sstream>\n#include <vector>\n" + s[i:])
-print("patched: /data walk is now on-demand; /data fsck skipped")
+print("patched: /data walk is now on-demand")
