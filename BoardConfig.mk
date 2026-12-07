@@ -97,6 +97,11 @@ BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # TWRP
 TW_THEME := portrait_hdpi
+
+# Status bar: keep items clear of the centre water-drop notch (theme units, 1080 wide)
+TW_STATUS_ICONS_ALIGN := center
+TW_CUSTOM_CLOCK_POS := 40
+TW_CUSTOM_CPU_POS := 230
 TW_DEVICE_VERSION := lake
 RECOVERY_SDCARD_ON_DATA := true
 TARGET_RECOVERY_QCOM_RTC_FIX := false
