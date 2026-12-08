@@ -31,3 +31,10 @@ PRODUCT_PACKAGES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
+
+# Vendor ramdisk (platform fragment of vendor_boot): the stock vendor kernel modules with their load lists
+# (modules.load.recovery is what first-stage init loads in recovery) and the first-stage fstab.
+# Copied verbatim from the stock vendor_boot so the image built from this tree is flashable as is.
+VENDOR_RAMDISK_PREBUILT := $(LOCAL_PATH)/prebuilt/vendor_ramdisk
+PRODUCT_COPY_FILES += $(foreach f,$(wildcard $(VENDOR_RAMDISK_PREBUILT)/lib/modules/*),$(f):$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/$(notdir $(f)))
+PRODUCT_COPY_FILES += $(VENDOR_RAMDISK_PREBUILT)/first_stage_ramdisk/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6768
