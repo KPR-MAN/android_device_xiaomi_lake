@@ -37,12 +37,21 @@ fastboot reboot recovery
   `fstab.mt6768`, copied unchanged from the stock `vendor_boot`. They are copied into the platform
   fragment of the built image through `PRODUCT_COPY_FILES` in `device.mk`.
 - `recovery/root` holds the files needed for decryption and input in recovery: the keymaster and
-  gatekeeper HALs with the Trustonic TEE daemon and trusted applications, the touchscreen modules
+  gatekeeper HALs with the TEEI (Beanpod) daemon and trusted applications, the touchscreen modules
   that recovery would not otherwise load (`init.recovery.touch.rc`), and the haptics helper.
 - `TW_SKIP_ADDITIONAL_FSTAB` makes decryption use `recovery.fstab`. The vendor fstab copy has a `check`
   flag that ran `fsck.f2fs` on `/data` on every boot.
-- `tools/` holds the sources of the small helpers shipped prebuilt in `recovery/root`
-  (`vibhelper`, `mkkr`) and of the gatekeeper proxy.
+- `tools/` holds the sources of the helpers shipped prebuilt in `recovery/root`, see `tools/README.md`.
+
+## Sources
+
+The vendor blobs, kernel modules and firmware files come from the latest global stock firmware available
+at the time, `OS3.0.307.0.WGTMIXM`. The kernel is a prebuilt GKI 6.6 kernel.
+
+## Development
+
+This tree was developed with AI assistance (Claude by Anthropic). It was built from this repository and
+tested on a real POCO C75.
 
 ## License
 
