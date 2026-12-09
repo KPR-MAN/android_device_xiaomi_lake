@@ -34,8 +34,11 @@ fastboot reboot recovery
 
 - `prebuilt/vendor_ramdisk` holds the stock vendor kernel modules, their load lists
   (`modules.load.recovery` is what first-stage init loads in recovery) and the first-stage
-  `fstab.mt6768`, copied unchanged from the stock `vendor_boot`. They are copied into the platform
-  fragment of the built image through `PRODUCT_COPY_FILES` in `device.mk`.
+  `fstab.mt6768`, copied from the stock `vendor_boot`. They are copied into the platform fragment
+  of the built image through `PRODUCT_COPY_FILES` in `device.mk`. The modules and load lists are
+  unchanged. In the fstab, the `avb_keys=` flag (the Google GSI public keys) is removed from the
+  `system` and `system_ext` lines, so that custom and GSI systems that are not signed with those
+  keys can still boot with this `vendor_boot`.
 - `recovery/root` holds the files needed for decryption and input in recovery: the keymaster and
   gatekeeper HALs with the TEEI (Beanpod) daemon and trusted applications, the touchscreen modules
   that recovery would not otherwise load (`init.recovery.touch.rc`), and the haptics helper.
