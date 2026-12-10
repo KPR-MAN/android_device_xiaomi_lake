@@ -1,4 +1,14 @@
-# TWRP device tree for POCO C75 (lake)
+# TWRP device tree for Redmi 14C / POCO C75 / Redmi A3 Pro (lake)
+
+# Supported devices
+
+| Device | Status |
+|---|---|
+| Xiaomi POCO C75 (4G) | Tested |
+| Xiaomi Redmi 14C (4G) | Untested (same codename and firmware) |
+| Xiaomi Redmi A3 Pro (Turkey) | Untested (same codename and firmware) |
+
+The 5G models (Redmi 14C 5G, POCO C75 5G) are different devices and are **not** supported.
 
 # Maintainers
 - [KPR-MAN (K-MAX)](https://github.com/KPR-MAN) - developer
@@ -7,7 +17,7 @@
 
 | Basic                        | Spec Sheet                                                                    |
 | ---------------------------: | :-----------------------------------------------------------------------------|
-| Model                        | Xiaomi POCO C75 (4G)                                                          |
+| Model                        | Xiaomi Redmi 14C / POCO C75 / Redmi A3 Pro (4G)                               |
 | Device codename              | lake                                                                          |
 | Chipset                      | MediaTek Helio G81 Ultra (MT6769), 12 nm                                      |
 | CPU                          | Octa-core (2x 2.0 GHz Cortex-A75 & 6x 1.8 GHz Cortex-A55)                     |
@@ -33,7 +43,7 @@ Specifications from [GSMArena](https://www.gsmarena.com/xiaomi_poco_c75-13435.ph
 
 | | |
 |---|---|
-| Device | Xiaomi POCO C75 (`lake`) |
+| Device | Xiaomi Redmi 14C / POCO C75 / Redmi A3 Pro (`lake`) |
 | Partitioning | A/B, dynamic partitions (`super`) |
 | Recovery location | `vendor_boot` (header v4, recovery fragment) |
 | Kernel | prebuilt GKI 6.6.118-android15-8-ge56cf6b09cca, stored in `boot` |
