@@ -35,6 +35,19 @@ on property:sys.usb.config=none && property:sys.usb.configfs=1
 on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
     start adbd
 
+# After an adb sideload, recovery sets sys.usb.config to none and back to mtp,adb, then waits for sys.usb.state to
+# match before it restarts MTP. The rule below needs MTP, so that wait never ends. Bind adb on its own while MTP is
+# down (mtp.ready=0 is only set by the none rule above); the rule below re-binds with MTP once it is up again.
+on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=0 && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    write /config/usb_gadget/g1/idProduct 0xD001
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "adb"
+    symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
+
 # Bind once adbd (ffs.ready) and TWRP's MTP server (ffs.mtp.ready) have both written their descriptors.
 on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=1 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/UDC "none"
