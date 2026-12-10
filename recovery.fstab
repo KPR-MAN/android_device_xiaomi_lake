@@ -8,7 +8,7 @@
 /odm_dlkm            ext4     odm_dlkm                               odm_dlkm                               flags=display="Odm_dlkm";logical;slotselect;backup=0;fsflags=ro
 /system_dlkm         ext4     system_dlkm                            system_dlkm                            flags=display="System_dlkm";logical;slotselect;backup=0;fsflags=ro
 /metadata            ext4     /dev/block/by-name/md_udc              /dev/block/by-name/md_udc              flags=display="Metadata";backup=1
-/data                f2fs     /dev/block/by-name/userdata            /dev/block/by-name/userdata            flags=fileencryption=aes-256-xts:aes-256-cts:v2;keydirectory=/metadata/vold/metadata_encryption;wait;check;quota;latemount;reservedsize=128m
+/data                f2fs     /dev/block/by-name/userdata            /dev/block/by-name/userdata            flags=fileencryption=aes-256-xts:aes-256-cts:v2;keydirectory=/metadata/vold/metadata_encryption;wait;check;quota
 /cache               ext4     /dev/block/by-name/rescue              /dev/block/by-name/rescue              flags=display="Cache";backup=0
 /boot                emmc     /dev/block/by-name/boot                /dev/block/by-name/boot                flags=display="Boot";backup=1;flashimg=1;slotselect
 /vendor_boot         emmc     /dev/block/by-name/vendor_boot         /dev/block/by-name/vendor_boot         flags=display="Vendor_boot";backup=1;flashimg=1;slotselect
