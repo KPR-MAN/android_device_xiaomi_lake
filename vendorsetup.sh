@@ -54,7 +54,6 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
         # Partitions
               export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/mapper/system"
               export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/mapper/vendor"
-              export OF_IGNORE_LOGICAL_MOUNT_ERRORS="1"
 
         # ROM flashing
               export OF_NO_TREBLE_COMPATIBILITY_CHECK="1"
