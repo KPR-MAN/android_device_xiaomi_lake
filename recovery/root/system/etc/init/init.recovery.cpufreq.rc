@@ -7,6 +7,3 @@ on early-fs
     insmod /lib/modules/Upower.ko
     insmod /lib/modules/mtk_ppm_v3.ko
     insmod /lib/modules/CPU_DVFS.ko
-    # No CPU thermal driver is loaded, so keep well below the 1.7 / 2.0 GHz maximum (rounds to 1.5 / 1.53 GHz)
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1600000
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1600000

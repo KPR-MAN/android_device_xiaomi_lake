@@ -1,0 +1,15 @@
+# CPU temperature sensor and thermal throttling. thermal_monitor also needs the modem and GPU
+# frequency drivers (order matters). Runs on post-fs so the sensor exists before recovery starts.
+on post-fs
+    insmod /lib/modules/ccci_util_lib.ko
+    insmod /lib/modules/ccci_auxadc.ko
+    insmod /lib/modules/conn_md_drv.ko
+    insmod /lib/modules/rps_perf.ko
+    insmod /lib/modules/ccmni.ko
+    insmod /lib/modules/ccci_md_all.ko
+    insmod /lib/modules/mtk_gpu_hal.ko
+    insmod /lib/modules/mtk_gpufreq_wrapper_legacy.ko
+    insmod /lib/modules/mtk_gpufreq_mt6768.ko
+    insmod /lib/modules/connadp.ko
+    insmod /lib/modules/thermal_monitor.ko
+    exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/cputemp.sh
