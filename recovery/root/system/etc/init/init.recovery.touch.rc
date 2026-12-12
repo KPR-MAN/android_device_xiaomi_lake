@@ -9,7 +9,6 @@ on early-fs
     # torch: the ocp8132 driver is inside flashlight.ko (mtk_bp_thl is its only dependency not already loaded)
     insmod /lib/modules/mtk_bp_thl.ko
     insmod /lib/modules/flashlight.ko
-    # OrangeFox wants a LED-class style dir. 1-16 is a steady torch, 17+ is a short strobe burst.
+    # OrangeFox wants a LED-class style dir. Without max_brightness it writes 1, a steady torch (17+ only bursts).
     mkdir /dev/torch 0755 root root
     symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /dev/torch/brightness
-    write /dev/torch/max_brightness 10
