@@ -1,4 +1,4 @@
-# TWRP device tree for Redmi 14C / POCO C75 / Redmi A3 Pro (lake)
+# OrangeFox device tree for Redmi 14C / POCO C75 / Redmi A3 Pro (lake)
 
 # Supported devices
 
@@ -48,7 +48,7 @@ Specifications from [GSMArena](https://www.gsmarena.com/xiaomi_poco_c75-13435.ph
 | Recovery location | `vendor_boot` (header v4, recovery fragment) |
 | Kernel | prebuilt GKI 6.6.118-android15-8-ge56cf6b09cca, stored in `boot` |
 | Encryption | FBE v2 (aes-256-xts) with metadata encryption |
-| TWRP branch | `twrp-12.1` |
+| OrangeFox branch | `fox_12.1` |
 
 # Checks
 Blocking checks
@@ -85,23 +85,19 @@ Minor checks
 
 # Building
 
-Clone the manifest:
+Sync the OrangeFox 12.1 sources with the [OrangeFox sync script](https://gitlab.com/OrangeFox/sync), then, inside the source tree:
 
 ```sh
-repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
-repo sync
-```
-
-Then, inside the source tree:
-
-```sh
-git clone https://github.com/KPR-MAN/android_device_xiaomi_lake -b twrp-12.1 device/xiaomi/lake
+git clone https://github.com/KPR-MAN/android_device_xiaomi_lake -b fox_12.1 device/xiaomi/lake
+export FOX_BUILD_DEVICE=lake
 source build/envsetup.sh
+export ALLOW_MISSING_DEPENDENCIES=true
 lunch twrp_lake-eng
-mka vendorbootimage
+mka adbd vendorbootimage
 ```
 
-The result is `out/target/product/lake/vendor_boot.img`. It is flashable as built.
+The OrangeFox build variables are in `vendorsetup.sh`. The result is `out/target/product/lake/vendor_boot.img`
+and the OrangeFox installer zip. The TWRP version of this tree is on the `twrp-12.1` branch.
 
 # Installing
 
@@ -123,7 +119,7 @@ fastboot reboot recovery
 - `recovery/root` holds the files needed for decryption and input in recovery: the keymaster and
   gatekeeper HALs with the TEEI (Beanpod) daemon and trusted applications, the touchscreen modules
   that recovery would not otherwise load (`init.recovery.touch.rc`), and the haptics helper.
-- `TW_SKIP_ADDITIONAL_FSTAB` stops TWRP from using the vendor fstab copy. That copy has the `check`
+- `TW_SKIP_ADDITIONAL_FSTAB` stops OrangeFox from using the vendor fstab copy. That copy has the `check`
   flag on `/data`, which made vold run `fsck.f2fs` for about 65 s on every boot. `recovery.fstab`
   has its own `/data` line in fs_mgr format, without `check`, for the metadata decryption options.
 - `tools/` holds the sources of the helpers shipped prebuilt in `recovery/root`, see `tools/README.md`.
