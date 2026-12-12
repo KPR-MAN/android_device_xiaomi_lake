@@ -61,6 +61,10 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
               export OF_HIDE_NOTCH=1
               export OF_CLOCK_POS=1
 
+        # Flashlight (GPIO driver: 1-16 is a steady torch, 17 and above is a flash burst that the chip dims after 1-2 s)
+              export OF_FLASHLIGHT_ENABLE=1
+              export OF_FL_PATH1="/sys/devices/platform/flashlights_ocp8132/torch_brightness"
+
         # Maintainer
               export OF_MAINTAINER="KPR-MAN"
 
