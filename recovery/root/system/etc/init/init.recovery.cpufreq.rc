@@ -1,0 +1,12 @@
+# Recovery loads no CPU frequency driver, so the cores stay near 1.1 GHz and the UI stutters.
+# The modules come from vendor_dlkm, except mtk_cpuhp which is already in the vendor ramdisk (order matters).
+on early-fs
+    insmod /lib/modules/mtk_cpuhp.ko
+    insmod /lib/modules/mediatek_static_power.ko
+    insmod /lib/modules/sspm_v1.ko
+    insmod /lib/modules/Upower.ko
+    insmod /lib/modules/mtk_ppm_v3.ko
+    insmod /lib/modules/CPU_DVFS.ko
+    # No CPU thermal driver is loaded, so keep well below the 1.7 / 2.0 GHz maximum (rounds to 1.5 / 1.53 GHz)
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1600000
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1600000
