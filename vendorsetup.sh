@@ -45,8 +45,11 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
               export ALLOW_MISSING_DEPENDENCIES=true
               export FOX_TARGET_DEVICES="lake"
 
-        # A/B device, the recovery lives in vendor_boot (the default partition is already right)
+        # A/B + Virtual A/B (launch_with_vendor_ramdisk, boot header v4) with the recovery in vendor_boot
+        # (the installer then swaps only the recovery ramdisk fragment of the current vendor_boot)
               export FOX_AB_DEVICE="1"
+              export FOX_VIRTUAL_AB_DEVICE="1"
+              export FOX_VENDOR_BOOT_RECOVERY="1"
 
         # Partitions
               export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/mapper/system"
@@ -61,9 +64,9 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
               export OF_HIDE_NOTCH=1
               export OF_CLOCK_POS=1
 
-        # Flashlight (GPIO driver: 1-16 is a steady torch, 17 and above is a flash burst that the chip dims after 1-2 s)
-              export OF_FLASHLIGHT_ENABLE=1
-              export OF_FL_PATH1="/sys/devices/platform/flashlights_ocp8132/torch_brightness"
+        # Flashlight: OrangeFox appends /brightness to OF_FL_PATH1 and expects a LED-class directory, but this
+        # phone's torch is one GPIO file (flashlights_ocp8132/torch_brightness), so the button is hidden
+              export OF_FLASHLIGHT_ENABLE=0
 
         # Maintainer
               export OF_MAINTAINER="KPR-MAN"
