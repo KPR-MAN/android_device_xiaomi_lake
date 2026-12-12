@@ -64,9 +64,9 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
               export OF_HIDE_NOTCH=1
               export OF_CLOCK_POS=1
 
-        # Flashlight: OrangeFox appends /brightness to OF_FL_PATH1 and expects a LED-class directory, but this
-        # phone's torch is one GPIO file (flashlights_ocp8132/torch_brightness), so the button is hidden
-              export OF_FLASHLIGHT_ENABLE=0
+        # Flashlight: /dev/torch is made in init.recovery.touch.rc (OrangeFox appends /brightness)
+              export OF_FLASHLIGHT_ENABLE=1
+              export OF_FL_PATH1="/dev/torch"
 
         # Maintainer
               export OF_MAINTAINER="KPR-MAN"
